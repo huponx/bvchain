@@ -30,6 +30,11 @@ func New(cfg appconfig.Chain, log *zap.Logger, sender notify.Sender) *Job {
 
 // Run executes the job and returns an error when a step failed after its retries.
 func (j *Job) Run(ctx context.Context) error {
+	if !j.cfg.Enabled {
+		j.log.Info("auto check-in/check-out is disabled (CHECKIN_ENABLED=false), nothing to do")
+		return nil
+	}
+
 	j.log.Info("starting bvchain job")
 
 	if err := delay.Random(ctx, j.cfg.Delay, j.log); err != nil {
@@ -107,7 +112,11 @@ func (j *Job) handle(ctx context.Context, sess auth.Session, s calendar.WorkSess
 
 func (j *Job) record(ctx context.Context, sess auth.Session, what string) error {
 	return retry.Do(ctx, retry.Default, func() error {
-		err := cico.Record(ctx, sess.Token)
+		err := cico.Record(ctx, sess.Token, cico.Location{
+			Address:   j.cfg.Location.Address,
+			Latitude:  j.cfg.Location.Latitude,
+			Longitude: j.cfg.Location.Longitude,
+		})
 		if err != nil {
 			j.log.Warn(what+" failed, retrying", zap.Error(err))
 		}
