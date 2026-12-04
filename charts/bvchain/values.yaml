@@ -30,6 +30,15 @@ bv-job:
           value: bvchain
         - name: DELAY
           value: 3m
+        # "false" turns the automatic check-in/check-out off
+        - name: CHECKIN_ENABLED
+          value: "true"
+        - name: CICO_ADDRESS
+          value: "E.Town Central, 11, Đoàn Văn Bơ, Phường Xóm Chiếu, Thủ Đức, Ho Chi Minh City, 72806, Vietnam"
+        - name: CICO_LATITUDE
+          value: "10.764701082174815"
+        - name: CICO_LONGITUDE
+          value: "106.70300995347357"
         - name: COURIER_TARGET
           value: courier.application.svc.cluster.local:9090
         - name: COURIER_TOKEN_FILE
