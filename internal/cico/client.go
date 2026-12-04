@@ -10,11 +10,14 @@ import (
 
 const (
 	cicoURL = "https://api-hcm.banvien.com.vn/gatewayapp/ci-co"
-
-	defaultAddress   = "E.Town Central, 11, Đoàn Văn Bơ, Phường Xóm Chiếu, Thủ Đức, Ho Chi Minh City, 72806, Vietnam"
-	defaultLatitude  = 10.764701082174815
-	defaultLongitude = 106.70300995347357
 )
+
+// Location is the place sent with a check-in/check-out.
+type Location struct {
+	Address   string
+	Latitude  float64
+	Longitude float64
+}
 
 type cicoRequest struct {
 	Address   string  `json:"address"`
@@ -29,11 +32,11 @@ type cicoResponse struct {
 }
 
 // Record calls the CI-CO API
-func Record(ctx context.Context, sessionToken string) error {
+func Record(ctx context.Context, sessionToken string, loc Location) error {
 	body, err := json.Marshal(cicoRequest{
-		Address:   defaultAddress,
-		Latitude:  defaultLatitude,
-		Longitude: defaultLongitude,
+		Address:   loc.Address,
+		Latitude:  loc.Latitude,
+		Longitude: loc.Longitude,
 		Type:      2,
 	})
 	if err != nil {

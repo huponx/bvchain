@@ -16,6 +16,13 @@ type BV struct {
 	OTPSecret string `env:"BV_OTP_SECRET"`
 }
 
+// Location is the place sent with a check-in/check-out.
+type Location struct {
+	Address   string  `env:"CICO_ADDRESS" envDefault:"E.Town Central, 11, Đoàn Văn Bơ, Phường Xóm Chiếu, Thủ Đức, Ho Chi Minh City, 72806, Vietnam"`
+	Latitude  float64 `env:"CICO_LATITUDE" envDefault:"10.764701082174815"`
+	Longitude float64 `env:"CICO_LONGITUDE" envDefault:"106.70300995347357"`
+}
+
 // Courier is the courier gRPC API that delivers the Telegram messages.
 type Courier struct {
 	// Target is host:port of courier (gRPC).
@@ -38,8 +45,11 @@ type Courier struct {
 // Chain is the configuration of the check-in/check-out job (cmd/bvchain).
 type Chain struct {
 	config.Log
-	BV      BV
-	Courier Courier
+	BV       BV
+	Courier  Courier
+	Location Location
+	// Enabled turns the automatic check-in/check-out on or off; when false the run exits without doing anything.
+	Enabled bool `env:"CHECKIN_ENABLED" envDefault:"true"`
 	// Delay is the upper bound of a random sleep before the run, so the check-in time varies.
 	Delay time.Duration `env:"DELAY" envDefault:"0s"`
 	// SuccessNotify sends a Telegram message after a successful check-in/check-out.
