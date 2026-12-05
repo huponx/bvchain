@@ -3,8 +3,8 @@ module github.com/huponx/bvchain
 go 1.26.10
 
 require (
-	github.com/huponx/gocommon v0.11.1
-	github.com/huponx/protogen/go v0.5.1
+	github.com/huponx/gocommon v0.12.0
+	github.com/huponx/protogen/go v0.5.3
 	go.uber.org/zap v1.28.0
 	google.golang.org/grpc v1.85.0
 )
@@ -47,7 +47,7 @@ require (
 	go.mongodb.org/mongo-driver/v2 v2.10.1 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	golang.org/x/arch v0.33.0 // indirect
-	golang.org/x/crypto v0.59.0 // indirect
+	golang.org/x/crypto v0.60.0 // indirect
 	golang.org/x/net v0.63.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/text v0.44.0 // indirect
